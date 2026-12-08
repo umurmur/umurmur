@@ -136,6 +136,7 @@ void Server_runLoop(struct pollfd* pollfds)
 	int timeout, rc, clientcount;
 
 	etimer_t janitorTimer;
+	const int maxclients = getIntConf(MAX_CLIENTS);
 	Timer_init(&janitorTimer);
 
 	while (!shutdown_server) {
@@ -178,6 +179,13 @@ void Server_runLoop(struct pollfd* pollfds)
 				int tcpfd;
 				uint32_t addrlen = sizeof(struct sockaddr_storage);
 				tcpfd = accept(pollfds[i].fd, (struct sockaddr *)&remote, &addrlen);
+				if (tcpfd < 0)
+					continue;
+				if (Client_count() > maxclients) {
+					close(tcpfd);
+					Log_debug("Connection refused: server full");
+					continue;
+				}
 				fcntl(tcpfd, F_SETFL, O_NONBLOCK);
 				setsockopt(tcpfd, IPPROTO_TCP, TCP_NODELAY, (char *) &on, sizeof(int));
 				char *addressString = Util_addressToString(&remote);
