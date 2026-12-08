@@ -63,7 +63,9 @@ else()
 endif()
 
 add_subdirectory(src)
-add_subdirectory(man)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/man")
+  add_subdirectory(man)
+endif()
 
 enable_testing()
 add_test(NAME umurmurd-help COMMAND $<TARGET_FILE:umurmurd> -h)
