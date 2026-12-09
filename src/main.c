@@ -280,9 +280,9 @@ int main(int argc, char **argv)
 
 	/* Arguments */
 #ifdef POSIX_PRIORITY_SCHEDULING
-	while ((c = getopt(argc, argv, "dhprt:A:a:B:b:c:")) != EOF) {
+	while ((c = getopt(argc, argv, "dhrtA:a:B:b:c:p:")) != EOF) {
 #else
-	while ((c = getopt(argc, argv, "dhpt:A:a:B:b:c:")) != EOF) {
+	while ((c = getopt(argc, argv, "dhtA:a:B:b:c:p:")) != EOF) {
 #endif
 		switch(c) {
 			case 'A':
