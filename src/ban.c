@@ -101,10 +101,10 @@ void Ban_UserBan(client_t *client, char *reason)
 
 void Ban_pruneBanned(void)
 {
-	struct dlist *itr;
+	struct dlist *itr, *save;
 	ban_t *ban;
 
-	list_iterate(itr, &banlist) {
+	list_iterate_safe(itr, save, &banlist) {
 		ban = list_get_entry(itr, ban_t, node);
 #ifdef DEBUG
 		char hexhash[41];
