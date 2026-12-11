@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.3](https://github.com/umurmur/umurmur/compare/v0.5.2...v0.5.3) (2026-12-11)
+
+
+### Fixed
+
+* Avoid use-after-free in ban pruning and voice target deletion ([#294](https://github.com/umurmur/umurmur/issues/294)) ([3384154](https://github.com/umurmur/umurmur/commit/3384154da2794fc7152253ea51d457341d9aa4e5))
+
 ## [0.5.2](https://github.com/umurmur/umurmur/compare/v0.5.1...v0.5.2) (2026-12-08)
 
 
