@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(umurmurd VERSION 0.5.3 LANGUAGES C) # x-release-please-version
+project(umurmurd VERSION 0.5.4 LANGUAGES C) # x-release-please-version
 
 # Custom CMake modules
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake/Modules")
