@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.4](https://github.com/umurmur/umurmur/compare/v0.5.3...v0.5.4) (2026-12-12)
+
+
+### Fixed
+
+* erroneous getopt arguments ([#293](https://github.com/umurmur/umurmur/issues/293)) ([1c6001f](https://github.com/umurmur/umurmur/commit/1c6001fec77d4827ba888cee694e244f940144b5))
+
 ## [0.5.3](https://github.com/umurmur/umurmur/compare/v0.5.2...v0.5.3) (2026-12-11)
 
 
