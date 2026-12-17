@@ -901,8 +901,9 @@ void Mh_handle_message(client_t *client, message_t *msg)
 			else
 				Ban_UserBan(target, msg->payload.userRemove->reason);
 		} else {
+			const char *reason = msg->payload.userRemove->reason;
 			Log_info_client(target, "User kicked. Reason: '%s'",
-			                strlen(msg->payload.userRemove->reason) == 0 ? "N/A" : msg->payload.userRemove->reason);
+			                (reason == NULL || reason[0] == '\0') ? "N/A" : reason);
 		}
 		/* Re-use message */
 		Msg_inc_ref(msg);

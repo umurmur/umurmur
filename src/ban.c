@@ -78,7 +78,7 @@ void Ban_UserBan(client_t *client, char *reason)
 
 	ban->address = client->remote_tcp;
 	ban->mask = (ban->address.ss_family == AF_INET) ? 32 : 128;
-	ban->reason = strdup(reason);
+	ban->reason = strdup(reason ? reason : "");
 	ban->name = strdup(client->username);
 	ban->time = time(NULL);
 	ban->duration = ban_duration;
