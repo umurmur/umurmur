@@ -539,11 +539,16 @@ void Mh_handle_message(client_t *client, message_t *msg)
 			}
 		}
 		if (msg->payload.userState->has_plugin_context) {
-			if (client->context)
+			if (client->context) {
 				free(client->context);
-			client->context = Memory_safeMalloc(1, msg->payload.userState->plugin_context.len);
-			memcpy(client->context, msg->payload.userState->plugin_context.data,
-				   msg->payload.userState->plugin_context.len);
+				client->context = NULL;
+			}
+			if (msg->payload.userState->plugin_context.len > 0) {
+				client->context = Memory_safeMalloc(1, msg->payload.userState->plugin_context.len + 1);
+				memcpy(client->context, msg->payload.userState->plugin_context.data,
+					   msg->payload.userState->plugin_context.len);
+				client->context[msg->payload.userState->plugin_context.len] = '\0';
+			}
 
 			break; /* Don't inform other users about this state */
 		}
