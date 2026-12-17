@@ -232,51 +232,6 @@ void   mumble_proto__reject__free_unpacked
   assert(message->base.descriptor == &mumble_proto__reject__descriptor);
   protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
 }
-void   mumble_proto__server_config__init
-                     (MumbleProto__ServerConfig         *message)
-{
-  static const MumbleProto__ServerConfig init_value = MUMBLE_PROTO__SERVER_CONFIG__INIT;
-  *message = init_value;
-}
-size_t mumble_proto__server_config__get_packed_size
-                     (const MumbleProto__ServerConfig *message)
-{
-  assert(message->base.descriptor == &mumble_proto__server_config__descriptor);
-  return protobuf_c_message_get_packed_size ((const ProtobufCMessage*)(message));
-}
-size_t mumble_proto__server_config__pack
-                     (const MumbleProto__ServerConfig *message,
-                      uint8_t       *out)
-{
-  assert(message->base.descriptor == &mumble_proto__server_config__descriptor);
-  return protobuf_c_message_pack ((const ProtobufCMessage*)message, out);
-}
-size_t mumble_proto__server_config__pack_to_buffer
-                     (const MumbleProto__ServerConfig *message,
-                      ProtobufCBuffer *buffer)
-{
-  assert(message->base.descriptor == &mumble_proto__server_config__descriptor);
-  return protobuf_c_message_pack_to_buffer ((const ProtobufCMessage*)message, buffer);
-}
-MumbleProto__ServerConfig *
-       mumble_proto__server_config__unpack
-                     (ProtobufCAllocator  *allocator,
-                      size_t               len,
-                      const uint8_t       *data)
-{
-  return (MumbleProto__ServerConfig *)
-     protobuf_c_message_unpack (&mumble_proto__server_config__descriptor,
-                                allocator, len, data);
-}
-void   mumble_proto__server_config__free_unpacked
-                     (MumbleProto__ServerConfig *message,
-                      ProtobufCAllocator *allocator)
-{
-  if(!message)
-    return;
-  assert(message->base.descriptor == &mumble_proto__server_config__descriptor);
-  protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
-}
 void   mumble_proto__server_sync__init
                      (MumbleProto__ServerSync         *message)
 {
@@ -456,6 +411,12 @@ void   mumble_proto__user_remove__free_unpacked
     return;
   assert(message->base.descriptor == &mumble_proto__user_remove__descriptor);
   protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
+}
+void   mumble_proto__user_state__volume_adjustment__init
+                     (MumbleProto__UserState__VolumeAdjustment         *message)
+{
+  static const MumbleProto__UserState__VolumeAdjustment init_value = MUMBLE_PROTO__USER_STATE__VOLUME_ADJUSTMENT__INIT;
+  *message = init_value;
 }
 void   mumble_proto__user_state__init
                      (MumbleProto__UserState         *message)
@@ -1078,6 +1039,12 @@ void   mumble_proto__user_stats__stats__init
   static const MumbleProto__UserStats__Stats init_value = MUMBLE_PROTO__USER_STATS__STATS__INIT;
   *message = init_value;
 }
+void   mumble_proto__user_stats__rolling_stats__init
+                     (MumbleProto__UserStats__RollingStats         *message)
+{
+  static const MumbleProto__UserStats__RollingStats init_value = MUMBLE_PROTO__USER_STATS__ROLLING_STATS__INIT;
+  *message = init_value;
+}
 void   mumble_proto__user_stats__init
                      (MumbleProto__UserStats         *message)
 {
@@ -1121,51 +1088,6 @@ void   mumble_proto__user_stats__free_unpacked
   if(!message)
     return;
   assert(message->base.descriptor == &mumble_proto__user_stats__descriptor);
-  protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
-}
-void   mumble_proto__suggest_config__init
-                     (MumbleProto__SuggestConfig         *message)
-{
-  static const MumbleProto__SuggestConfig init_value = MUMBLE_PROTO__SUGGEST_CONFIG__INIT;
-  *message = init_value;
-}
-size_t mumble_proto__suggest_config__get_packed_size
-                     (const MumbleProto__SuggestConfig *message)
-{
-  assert(message->base.descriptor == &mumble_proto__suggest_config__descriptor);
-  return protobuf_c_message_get_packed_size ((const ProtobufCMessage*)(message));
-}
-size_t mumble_proto__suggest_config__pack
-                     (const MumbleProto__SuggestConfig *message,
-                      uint8_t       *out)
-{
-  assert(message->base.descriptor == &mumble_proto__suggest_config__descriptor);
-  return protobuf_c_message_pack ((const ProtobufCMessage*)message, out);
-}
-size_t mumble_proto__suggest_config__pack_to_buffer
-                     (const MumbleProto__SuggestConfig *message,
-                      ProtobufCBuffer *buffer)
-{
-  assert(message->base.descriptor == &mumble_proto__suggest_config__descriptor);
-  return protobuf_c_message_pack_to_buffer ((const ProtobufCMessage*)message, buffer);
-}
-MumbleProto__SuggestConfig *
-       mumble_proto__suggest_config__unpack
-                     (ProtobufCAllocator  *allocator,
-                      size_t               len,
-                      const uint8_t       *data)
-{
-  return (MumbleProto__SuggestConfig *)
-     protobuf_c_message_unpack (&mumble_proto__suggest_config__descriptor,
-                                allocator, len, data);
-}
-void   mumble_proto__suggest_config__free_unpacked
-                     (MumbleProto__SuggestConfig *message,
-                      ProtobufCAllocator *allocator)
-{
-  if(!message)
-    return;
-  assert(message->base.descriptor == &mumble_proto__suggest_config__descriptor);
   protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
 }
 void   mumble_proto__request_blob__init
@@ -1213,15 +1135,150 @@ void   mumble_proto__request_blob__free_unpacked
   assert(message->base.descriptor == &mumble_proto__request_blob__descriptor);
   protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
 }
-static const ProtobufCFieldDescriptor mumble_proto__version__field_descriptors[4] =
+void   mumble_proto__server_config__init
+                     (MumbleProto__ServerConfig         *message)
+{
+  static const MumbleProto__ServerConfig init_value = MUMBLE_PROTO__SERVER_CONFIG__INIT;
+  *message = init_value;
+}
+size_t mumble_proto__server_config__get_packed_size
+                     (const MumbleProto__ServerConfig *message)
+{
+  assert(message->base.descriptor == &mumble_proto__server_config__descriptor);
+  return protobuf_c_message_get_packed_size ((const ProtobufCMessage*)(message));
+}
+size_t mumble_proto__server_config__pack
+                     (const MumbleProto__ServerConfig *message,
+                      uint8_t       *out)
+{
+  assert(message->base.descriptor == &mumble_proto__server_config__descriptor);
+  return protobuf_c_message_pack ((const ProtobufCMessage*)message, out);
+}
+size_t mumble_proto__server_config__pack_to_buffer
+                     (const MumbleProto__ServerConfig *message,
+                      ProtobufCBuffer *buffer)
+{
+  assert(message->base.descriptor == &mumble_proto__server_config__descriptor);
+  return protobuf_c_message_pack_to_buffer ((const ProtobufCMessage*)message, buffer);
+}
+MumbleProto__ServerConfig *
+       mumble_proto__server_config__unpack
+                     (ProtobufCAllocator  *allocator,
+                      size_t               len,
+                      const uint8_t       *data)
+{
+  return (MumbleProto__ServerConfig *)
+     protobuf_c_message_unpack (&mumble_proto__server_config__descriptor,
+                                allocator, len, data);
+}
+void   mumble_proto__server_config__free_unpacked
+                     (MumbleProto__ServerConfig *message,
+                      ProtobufCAllocator *allocator)
+{
+  if(!message)
+    return;
+  assert(message->base.descriptor == &mumble_proto__server_config__descriptor);
+  protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
+}
+void   mumble_proto__suggest_config__init
+                     (MumbleProto__SuggestConfig         *message)
+{
+  static const MumbleProto__SuggestConfig init_value = MUMBLE_PROTO__SUGGEST_CONFIG__INIT;
+  *message = init_value;
+}
+size_t mumble_proto__suggest_config__get_packed_size
+                     (const MumbleProto__SuggestConfig *message)
+{
+  assert(message->base.descriptor == &mumble_proto__suggest_config__descriptor);
+  return protobuf_c_message_get_packed_size ((const ProtobufCMessage*)(message));
+}
+size_t mumble_proto__suggest_config__pack
+                     (const MumbleProto__SuggestConfig *message,
+                      uint8_t       *out)
+{
+  assert(message->base.descriptor == &mumble_proto__suggest_config__descriptor);
+  return protobuf_c_message_pack ((const ProtobufCMessage*)message, out);
+}
+size_t mumble_proto__suggest_config__pack_to_buffer
+                     (const MumbleProto__SuggestConfig *message,
+                      ProtobufCBuffer *buffer)
+{
+  assert(message->base.descriptor == &mumble_proto__suggest_config__descriptor);
+  return protobuf_c_message_pack_to_buffer ((const ProtobufCMessage*)message, buffer);
+}
+MumbleProto__SuggestConfig *
+       mumble_proto__suggest_config__unpack
+                     (ProtobufCAllocator  *allocator,
+                      size_t               len,
+                      const uint8_t       *data)
+{
+  return (MumbleProto__SuggestConfig *)
+     protobuf_c_message_unpack (&mumble_proto__suggest_config__descriptor,
+                                allocator, len, data);
+}
+void   mumble_proto__suggest_config__free_unpacked
+                     (MumbleProto__SuggestConfig *message,
+                      ProtobufCAllocator *allocator)
+{
+  if(!message)
+    return;
+  assert(message->base.descriptor == &mumble_proto__suggest_config__descriptor);
+  protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
+}
+void   mumble_proto__plugin_data_transmission__init
+                     (MumbleProto__PluginDataTransmission         *message)
+{
+  static const MumbleProto__PluginDataTransmission init_value = MUMBLE_PROTO__PLUGIN_DATA_TRANSMISSION__INIT;
+  *message = init_value;
+}
+size_t mumble_proto__plugin_data_transmission__get_packed_size
+                     (const MumbleProto__PluginDataTransmission *message)
+{
+  assert(message->base.descriptor == &mumble_proto__plugin_data_transmission__descriptor);
+  return protobuf_c_message_get_packed_size ((const ProtobufCMessage*)(message));
+}
+size_t mumble_proto__plugin_data_transmission__pack
+                     (const MumbleProto__PluginDataTransmission *message,
+                      uint8_t       *out)
+{
+  assert(message->base.descriptor == &mumble_proto__plugin_data_transmission__descriptor);
+  return protobuf_c_message_pack ((const ProtobufCMessage*)message, out);
+}
+size_t mumble_proto__plugin_data_transmission__pack_to_buffer
+                     (const MumbleProto__PluginDataTransmission *message,
+                      ProtobufCBuffer *buffer)
+{
+  assert(message->base.descriptor == &mumble_proto__plugin_data_transmission__descriptor);
+  return protobuf_c_message_pack_to_buffer ((const ProtobufCMessage*)message, buffer);
+}
+MumbleProto__PluginDataTransmission *
+       mumble_proto__plugin_data_transmission__unpack
+                     (ProtobufCAllocator  *allocator,
+                      size_t               len,
+                      const uint8_t       *data)
+{
+  return (MumbleProto__PluginDataTransmission *)
+     protobuf_c_message_unpack (&mumble_proto__plugin_data_transmission__descriptor,
+                                allocator, len, data);
+}
+void   mumble_proto__plugin_data_transmission__free_unpacked
+                     (MumbleProto__PluginDataTransmission *message,
+                      ProtobufCAllocator *allocator)
+{
+  if(!message)
+    return;
+  assert(message->base.descriptor == &mumble_proto__plugin_data_transmission__descriptor);
+  protobuf_c_message_free_unpacked ((ProtobufCMessage*)message, allocator);
+}
+static const ProtobufCFieldDescriptor mumble_proto__version__field_descriptors[5] =
 {
   {
-    "version",
+    "version_v1",
     1,
     PROTOBUF_C_LABEL_OPTIONAL,
     PROTOBUF_C_TYPE_UINT32,
-    offsetof(MumbleProto__Version, has_version),
-    offsetof(MumbleProto__Version, version),
+    offsetof(MumbleProto__Version, has_version_v1),
+    offsetof(MumbleProto__Version, version_v1),
     NULL,
     NULL,
     0,             /* flags */
@@ -1263,17 +1320,30 @@ static const ProtobufCFieldDescriptor mumble_proto__version__field_descriptors[4
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "version_v2",
+    5,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT64,
+    offsetof(MumbleProto__Version, has_version_v2),
+    offsetof(MumbleProto__Version, version_v2),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned mumble_proto__version__field_indices_by_name[] = {
   2,   /* field[2] = os */
   3,   /* field[3] = os_version */
   1,   /* field[1] = release */
-  0,   /* field[0] = version */
+  0,   /* field[0] = version_v1 */
+  4,   /* field[4] = version_v2 */
 };
 static const ProtobufCIntRange mumble_proto__version__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 4 }
+  { 0, 5 }
 };
 const ProtobufCMessageDescriptor mumble_proto__version__descriptor =
 {
@@ -1283,7 +1353,7 @@ const ProtobufCMessageDescriptor mumble_proto__version__descriptor =
   "MumbleProto__Version",
   "MumbleProto",
   sizeof(MumbleProto__Version),
-  4,
+  5,
   mumble_proto__version__field_descriptors,
   mumble_proto__version__field_indices_by_name,
   1,  mumble_proto__version__number_ranges,
@@ -1329,7 +1399,8 @@ const ProtobufCMessageDescriptor mumble_proto__udptunnel__descriptor =
   NULL,NULL,NULL    /* reserved[123] */
 };
 static const protobuf_c_boolean mumble_proto__authenticate__opus__default_value = 0;
-static const ProtobufCFieldDescriptor mumble_proto__authenticate__field_descriptors[5] =
+static const int32_t mumble_proto__authenticate__client_type__default_value = 0;
+static const ProtobufCFieldDescriptor mumble_proto__authenticate__field_descriptors[6] =
 {
   {
     "username",
@@ -1391,9 +1462,22 @@ static const ProtobufCFieldDescriptor mumble_proto__authenticate__field_descript
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "client_type",
+    6,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_INT32,
+    offsetof(MumbleProto__Authenticate, has_client_type),
+    offsetof(MumbleProto__Authenticate, client_type),
+    NULL,
+    &mumble_proto__authenticate__client_type__default_value,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned mumble_proto__authenticate__field_indices_by_name[] = {
   3,   /* field[3] = celt_versions */
+  5,   /* field[5] = client_type */
   4,   /* field[4] = opus */
   1,   /* field[1] = password */
   2,   /* field[2] = tokens */
@@ -1402,7 +1486,7 @@ static const unsigned mumble_proto__authenticate__field_indices_by_name[] = {
 static const ProtobufCIntRange mumble_proto__authenticate__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 5 }
+  { 0, 6 }
 };
 const ProtobufCMessageDescriptor mumble_proto__authenticate__descriptor =
 {
@@ -1412,7 +1496,7 @@ const ProtobufCMessageDescriptor mumble_proto__authenticate__descriptor =
   "MumbleProto__Authenticate",
   "MumbleProto",
   sizeof(MumbleProto__Authenticate),
-  5,
+  6,
   mumble_proto__authenticate__field_descriptors,
   mumble_proto__authenticate__field_indices_by_name,
   1,  mumble_proto__authenticate__number_ranges,
@@ -1587,7 +1671,7 @@ const ProtobufCMessageDescriptor mumble_proto__ping__descriptor =
   (ProtobufCMessageInit) mumble_proto__ping__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCEnumValue mumble_proto__reject__reject_type__enum_values_by_number[8] =
+static const ProtobufCEnumValue mumble_proto__reject__reject_type__enum_values_by_number[10] =
 {
   { "None", "MUMBLE_PROTO__REJECT__REJECT_TYPE__None", 0 },
   { "WrongVersion", "MUMBLE_PROTO__REJECT__REJECT_TYPE__WrongVersion", 1 },
@@ -1597,14 +1681,18 @@ static const ProtobufCEnumValue mumble_proto__reject__reject_type__enum_values_b
   { "UsernameInUse", "MUMBLE_PROTO__REJECT__REJECT_TYPE__UsernameInUse", 5 },
   { "ServerFull", "MUMBLE_PROTO__REJECT__REJECT_TYPE__ServerFull", 6 },
   { "NoCertificate", "MUMBLE_PROTO__REJECT__REJECT_TYPE__NoCertificate", 7 },
+  { "AuthenticatorFail", "MUMBLE_PROTO__REJECT__REJECT_TYPE__AuthenticatorFail", 8 },
+  { "NoNewConnections", "MUMBLE_PROTO__REJECT__REJECT_TYPE__NoNewConnections", 9 },
 };
 static const ProtobufCIntRange mumble_proto__reject__reject_type__value_ranges[] = {
-{0, 0},{0, 8}
+{0, 0},{0, 10}
 };
-static const ProtobufCEnumValueIndex mumble_proto__reject__reject_type__enum_values_by_name[8] =
+static const ProtobufCEnumValueIndex mumble_proto__reject__reject_type__enum_values_by_name[10] =
 {
+  { "AuthenticatorFail", 8 },
   { "InvalidUsername", 2 },
   { "NoCertificate", 7 },
+  { "NoNewConnections", 9 },
   { "None", 0 },
   { "ServerFull", 6 },
   { "UsernameInUse", 5 },
@@ -1619,9 +1707,9 @@ const ProtobufCEnumDescriptor mumble_proto__reject__reject_type__descriptor =
   "RejectType",
   "MumbleProto__Reject__RejectType",
   "MumbleProto",
-  8,
+  10,
   mumble_proto__reject__reject_type__enum_values_by_number,
-  8,
+  10,
   mumble_proto__reject__reject_type__enum_values_by_name,
   1,
   mumble_proto__reject__reject_type__value_ranges,
@@ -1676,96 +1764,6 @@ const ProtobufCMessageDescriptor mumble_proto__reject__descriptor =
   mumble_proto__reject__field_indices_by_name,
   1,  mumble_proto__reject__number_ranges,
   (ProtobufCMessageInit) mumble_proto__reject__init,
-  NULL,NULL,NULL    /* reserved[123] */
-};
-static const ProtobufCFieldDescriptor mumble_proto__server_config__field_descriptors[5] =
-{
-  {
-    "max_bandwidth",
-    1,
-    PROTOBUF_C_LABEL_OPTIONAL,
-    PROTOBUF_C_TYPE_UINT32,
-    offsetof(MumbleProto__ServerConfig, has_max_bandwidth),
-    offsetof(MumbleProto__ServerConfig, max_bandwidth),
-    NULL,
-    NULL,
-    0,             /* flags */
-    0,NULL,NULL    /* reserved1,reserved2, etc */
-  },
-  {
-    "welcome_text",
-    2,
-    PROTOBUF_C_LABEL_OPTIONAL,
-    PROTOBUF_C_TYPE_STRING,
-    0,   /* quantifier_offset */
-    offsetof(MumbleProto__ServerConfig, welcome_text),
-    NULL,
-    NULL,
-    0,             /* flags */
-    0,NULL,NULL    /* reserved1,reserved2, etc */
-  },
-  {
-    "allow_html",
-    3,
-    PROTOBUF_C_LABEL_OPTIONAL,
-    PROTOBUF_C_TYPE_BOOL,
-    offsetof(MumbleProto__ServerConfig, has_allow_html),
-    offsetof(MumbleProto__ServerConfig, allow_html),
-    NULL,
-    NULL,
-    0,             /* flags */
-    0,NULL,NULL    /* reserved1,reserved2, etc */
-  },
-  {
-    "message_length",
-    4,
-    PROTOBUF_C_LABEL_OPTIONAL,
-    PROTOBUF_C_TYPE_UINT32,
-    offsetof(MumbleProto__ServerConfig, has_message_length),
-    offsetof(MumbleProto__ServerConfig, message_length),
-    NULL,
-    NULL,
-    0,             /* flags */
-    0,NULL,NULL    /* reserved1,reserved2, etc */
-  },
-  {
-    "image_message_length",
-    5,
-    PROTOBUF_C_LABEL_OPTIONAL,
-    PROTOBUF_C_TYPE_UINT32,
-    offsetof(MumbleProto__ServerConfig, has_image_message_length),
-    offsetof(MumbleProto__ServerConfig, image_message_length),
-    NULL,
-    NULL,
-    0,             /* flags */
-    0,NULL,NULL    /* reserved1,reserved2, etc */
-  },
-};
-static const unsigned mumble_proto__server_config__field_indices_by_name[] = {
-  2,   /* field[2] = allow_html */
-  4,   /* field[4] = image_message_length */
-  0,   /* field[0] = max_bandwidth */
-  3,   /* field[3] = message_length */
-  1,   /* field[1] = welcome_text */
-};
-static const ProtobufCIntRange mumble_proto__server_config__number_ranges[1 + 1] =
-{
-  { 1, 0 },
-  { 0, 5 }
-};
-const ProtobufCMessageDescriptor mumble_proto__server_config__descriptor =
-{
-  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
-  "MumbleProto.ServerConfig",
-  "ServerConfig",
-  "MumbleProto__ServerConfig",
-  "MumbleProto",
-  sizeof(MumbleProto__ServerConfig),
-  5,
-  mumble_proto__server_config__field_descriptors,
-  mumble_proto__server_config__field_indices_by_name,
-  1,  mumble_proto__server_config__number_ranges,
-  (ProtobufCMessageInit) mumble_proto__server_config__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
 static const ProtobufCFieldDescriptor mumble_proto__server_sync__field_descriptors[4] =
@@ -1885,7 +1883,7 @@ const ProtobufCMessageDescriptor mumble_proto__channel_remove__descriptor =
 };
 static const protobuf_c_boolean mumble_proto__channel_state__temporary__default_value = 0;
 static const int32_t mumble_proto__channel_state__position__default_value = 0;
-static const ProtobufCFieldDescriptor mumble_proto__channel_state__field_descriptors[10] =
+static const ProtobufCFieldDescriptor mumble_proto__channel_state__field_descriptors[13] =
 {
   {
     "channel_id",
@@ -2007,14 +2005,53 @@ static const ProtobufCFieldDescriptor mumble_proto__channel_state__field_descrip
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "max_users",
+    11,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__ChannelState, has_max_users),
+    offsetof(MumbleProto__ChannelState, max_users),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "is_enter_restricted",
+    12,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_BOOL,
+    offsetof(MumbleProto__ChannelState, has_is_enter_restricted),
+    offsetof(MumbleProto__ChannelState, is_enter_restricted),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "can_enter",
+    13,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_BOOL,
+    offsetof(MumbleProto__ChannelState, has_can_enter),
+    offsetof(MumbleProto__ChannelState, can_enter),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned mumble_proto__channel_state__field_indices_by_name[] = {
+  12,   /* field[12] = can_enter */
   0,   /* field[0] = channel_id */
   4,   /* field[4] = description */
   9,   /* field[9] = description_hash */
+  11,   /* field[11] = is_enter_restricted */
   3,   /* field[3] = links */
   5,   /* field[5] = links_add */
   6,   /* field[6] = links_remove */
+  10,   /* field[10] = max_users */
   2,   /* field[2] = name */
   1,   /* field[1] = parent */
   8,   /* field[8] = position */
@@ -2023,7 +2060,7 @@ static const unsigned mumble_proto__channel_state__field_indices_by_name[] = {
 static const ProtobufCIntRange mumble_proto__channel_state__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 10 }
+  { 0, 13 }
 };
 const ProtobufCMessageDescriptor mumble_proto__channel_state__descriptor =
 {
@@ -2033,14 +2070,14 @@ const ProtobufCMessageDescriptor mumble_proto__channel_state__descriptor =
   "MumbleProto__ChannelState",
   "MumbleProto",
   sizeof(MumbleProto__ChannelState),
-  10,
+  13,
   mumble_proto__channel_state__field_descriptors,
   mumble_proto__channel_state__field_indices_by_name,
   1,  mumble_proto__channel_state__number_ranges,
   (ProtobufCMessageInit) mumble_proto__channel_state__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor mumble_proto__user_remove__field_descriptors[4] =
+static const ProtobufCFieldDescriptor mumble_proto__user_remove__field_descriptors[6] =
 {
   {
     "session",
@@ -2090,17 +2127,43 @@ static const ProtobufCFieldDescriptor mumble_proto__user_remove__field_descripto
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "ban_certificate",
+    5,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_BOOL,
+    offsetof(MumbleProto__UserRemove, has_ban_certificate),
+    offsetof(MumbleProto__UserRemove, ban_certificate),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "ban_ip",
+    6,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_BOOL,
+    offsetof(MumbleProto__UserRemove, has_ban_ip),
+    offsetof(MumbleProto__UserRemove, ban_ip),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned mumble_proto__user_remove__field_indices_by_name[] = {
   1,   /* field[1] = actor */
   3,   /* field[3] = ban */
+  4,   /* field[4] = ban_certificate */
+  5,   /* field[5] = ban_ip */
   2,   /* field[2] = reason */
   0,   /* field[0] = session */
 };
 static const ProtobufCIntRange mumble_proto__user_remove__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 4 }
+  { 0, 6 }
 };
 const ProtobufCMessageDescriptor mumble_proto__user_remove__descriptor =
 {
@@ -2110,14 +2173,65 @@ const ProtobufCMessageDescriptor mumble_proto__user_remove__descriptor =
   "MumbleProto__UserRemove",
   "MumbleProto",
   sizeof(MumbleProto__UserRemove),
-  4,
+  6,
   mumble_proto__user_remove__field_descriptors,
   mumble_proto__user_remove__field_indices_by_name,
   1,  mumble_proto__user_remove__number_ranges,
   (ProtobufCMessageInit) mumble_proto__user_remove__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor mumble_proto__user_state__field_descriptors[19] =
+static const ProtobufCFieldDescriptor mumble_proto__user_state__volume_adjustment__field_descriptors[2] =
+{
+  {
+    "listening_channel",
+    1,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__UserState__VolumeAdjustment, has_listening_channel),
+    offsetof(MumbleProto__UserState__VolumeAdjustment, listening_channel),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "volume_adjustment",
+    2,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_FLOAT,
+    offsetof(MumbleProto__UserState__VolumeAdjustment, has_volume_adjustment),
+    offsetof(MumbleProto__UserState__VolumeAdjustment, volume_adjustment),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned mumble_proto__user_state__volume_adjustment__field_indices_by_name[] = {
+  0,   /* field[0] = listening_channel */
+  1,   /* field[1] = volume_adjustment */
+};
+static const ProtobufCIntRange mumble_proto__user_state__volume_adjustment__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 2 }
+};
+const ProtobufCMessageDescriptor mumble_proto__user_state__volume_adjustment__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "MumbleProto.UserState.VolumeAdjustment",
+  "VolumeAdjustment",
+  "MumbleProto__UserState__VolumeAdjustment",
+  "MumbleProto",
+  sizeof(MumbleProto__UserState__VolumeAdjustment),
+  2,
+  mumble_proto__user_state__volume_adjustment__field_descriptors,
+  mumble_proto__user_state__volume_adjustment__field_indices_by_name,
+  1,  mumble_proto__user_state__volume_adjustment__number_ranges,
+  (ProtobufCMessageInit) mumble_proto__user_state__volume_adjustment__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor mumble_proto__user_state__field_descriptors[23] =
 {
   {
     "session",
@@ -2347,6 +2461,54 @@ static const ProtobufCFieldDescriptor mumble_proto__user_state__field_descriptor
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "temporary_access_tokens",
+    20,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_STRING,
+    offsetof(MumbleProto__UserState, n_temporary_access_tokens),
+    offsetof(MumbleProto__UserState, temporary_access_tokens),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "listening_channel_add",
+    21,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__UserState, n_listening_channel_add),
+    offsetof(MumbleProto__UserState, listening_channel_add),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "listening_channel_remove",
+    22,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__UserState, n_listening_channel_remove),
+    offsetof(MumbleProto__UserState, listening_channel_remove),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "listening_volume_adjustment",
+    23,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_MESSAGE,
+    offsetof(MumbleProto__UserState, n_listening_volume_adjustment),
+    offsetof(MumbleProto__UserState, listening_volume_adjustment),
+    &mumble_proto__user_state__volume_adjustment__descriptor,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned mumble_proto__user_state__field_indices_by_name[] = {
   1,   /* field[1] = actor */
@@ -2355,6 +2517,9 @@ static const unsigned mumble_proto__user_state__field_indices_by_name[] = {
   15,   /* field[15] = comment_hash */
   6,   /* field[6] = deaf */
   14,   /* field[14] = hash */
+  20,   /* field[20] = listening_channel_add */
+  21,   /* field[21] = listening_channel_remove */
+  22,   /* field[22] = listening_volume_adjustment */
   5,   /* field[5] = mute */
   2,   /* field[2] = name */
   11,   /* field[11] = plugin_context */
@@ -2365,6 +2530,7 @@ static const unsigned mumble_proto__user_state__field_indices_by_name[] = {
   8,   /* field[8] = self_mute */
   0,   /* field[0] = session */
   7,   /* field[7] = suppress */
+  19,   /* field[19] = temporary_access_tokens */
   10,   /* field[10] = texture */
   16,   /* field[16] = texture_hash */
   3,   /* field[3] = user_id */
@@ -2372,7 +2538,7 @@ static const unsigned mumble_proto__user_state__field_indices_by_name[] = {
 static const ProtobufCIntRange mumble_proto__user_state__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 19 }
+  { 0, 23 }
 };
 const ProtobufCMessageDescriptor mumble_proto__user_state__descriptor =
 {
@@ -2382,7 +2548,7 @@ const ProtobufCMessageDescriptor mumble_proto__user_state__descriptor =
   "MumbleProto__UserState",
   "MumbleProto",
   sizeof(MumbleProto__UserState),
-  19,
+  23,
   mumble_proto__user_state__field_descriptors,
   mumble_proto__user_state__field_indices_by_name,
   1,  mumble_proto__user_state__number_ranges,
@@ -2647,7 +2813,7 @@ const ProtobufCMessageDescriptor mumble_proto__text_message__descriptor =
   (ProtobufCMessageInit) mumble_proto__text_message__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCEnumValue mumble_proto__permission_denied__deny_type__enum_values_by_number[11] =
+static const ProtobufCEnumValue mumble_proto__permission_denied__deny_type__enum_values_by_number[14] =
 {
   { "Text", "MUMBLE_PROTO__PERMISSION_DENIED__DENY_TYPE__Text", 0 },
   { "Permission", "MUMBLE_PROTO__PERMISSION_DENIED__DENY_TYPE__Permission", 1 },
@@ -2660,13 +2826,18 @@ static const ProtobufCEnumValue mumble_proto__permission_denied__deny_type__enum
   { "UserName", "MUMBLE_PROTO__PERMISSION_DENIED__DENY_TYPE__UserName", 8 },
   { "ChannelFull", "MUMBLE_PROTO__PERMISSION_DENIED__DENY_TYPE__ChannelFull", 9 },
   { "NestingLimit", "MUMBLE_PROTO__PERMISSION_DENIED__DENY_TYPE__NestingLimit", 10 },
+  { "ChannelCountLimit", "MUMBLE_PROTO__PERMISSION_DENIED__DENY_TYPE__ChannelCountLimit", 11 },
+  { "ChannelListenerLimit", "MUMBLE_PROTO__PERMISSION_DENIED__DENY_TYPE__ChannelListenerLimit", 12 },
+  { "UserListenerLimit", "MUMBLE_PROTO__PERMISSION_DENIED__DENY_TYPE__UserListenerLimit", 13 },
 };
 static const ProtobufCIntRange mumble_proto__permission_denied__deny_type__value_ranges[] = {
-{0, 0},{0, 11}
+{0, 0},{0, 14}
 };
-static const ProtobufCEnumValueIndex mumble_proto__permission_denied__deny_type__enum_values_by_name[11] =
+static const ProtobufCEnumValueIndex mumble_proto__permission_denied__deny_type__enum_values_by_name[14] =
 {
+  { "ChannelCountLimit", 11 },
   { "ChannelFull", 9 },
+  { "ChannelListenerLimit", 12 },
   { "ChannelName", 3 },
   { "H9K", 5 },
   { "MissingCertificate", 7 },
@@ -2676,6 +2847,7 @@ static const ProtobufCEnumValueIndex mumble_proto__permission_denied__deny_type_
   { "TemporaryChannel", 6 },
   { "Text", 0 },
   { "TextTooLong", 4 },
+  { "UserListenerLimit", 13 },
   { "UserName", 8 },
 };
 const ProtobufCEnumDescriptor mumble_proto__permission_denied__deny_type__descriptor =
@@ -2685,9 +2857,9 @@ const ProtobufCEnumDescriptor mumble_proto__permission_denied__deny_type__descri
   "DenyType",
   "MumbleProto__PermissionDenied__DenyType",
   "MumbleProto",
-  11,
+  14,
   mumble_proto__permission_denied__deny_type__enum_values_by_number,
-  11,
+  14,
   mumble_proto__permission_denied__deny_type__enum_values_by_name,
   1,
   mumble_proto__permission_denied__deny_type__value_ranges,
@@ -3440,7 +3612,7 @@ const ProtobufCMessageDescriptor mumble_proto__context_action__descriptor =
   (ProtobufCMessageInit) mumble_proto__context_action__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
-static const ProtobufCFieldDescriptor mumble_proto__user_list__user__field_descriptors[2] =
+static const ProtobufCFieldDescriptor mumble_proto__user_list__user__field_descriptors[4] =
 {
   {
     "user_id",
@@ -3466,15 +3638,41 @@ static const ProtobufCFieldDescriptor mumble_proto__user_list__user__field_descr
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "last_seen",
+    3,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_STRING,
+    0,   /* quantifier_offset */
+    offsetof(MumbleProto__UserList__User, last_seen),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "last_channel",
+    4,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__UserList__User, has_last_channel),
+    offsetof(MumbleProto__UserList__User, last_channel),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned mumble_proto__user_list__user__field_indices_by_name[] = {
+  3,   /* field[3] = last_channel */
+  2,   /* field[2] = last_seen */
   1,   /* field[1] = name */
   0,   /* field[0] = user_id */
 };
 static const ProtobufCIntRange mumble_proto__user_list__user__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 2 }
+  { 0, 4 }
 };
 const ProtobufCMessageDescriptor mumble_proto__user_list__user__descriptor =
 {
@@ -3484,7 +3682,7 @@ const ProtobufCMessageDescriptor mumble_proto__user_list__user__descriptor =
   "MumbleProto__UserList__User",
   "MumbleProto",
   sizeof(MumbleProto__UserList__User),
-  2,
+  4,
   mumble_proto__user_list__user__field_descriptors,
   mumble_proto__user_list__user__field_indices_by_name,
   1,  mumble_proto__user_list__user__number_ranges,
@@ -3893,10 +4091,74 @@ const ProtobufCMessageDescriptor mumble_proto__user_stats__stats__descriptor =
   (ProtobufCMessageInit) mumble_proto__user_stats__stats__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
+static const ProtobufCFieldDescriptor mumble_proto__user_stats__rolling_stats__field_descriptors[3] =
+{
+  {
+    "time_window",
+    1,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__UserStats__RollingStats, has_time_window),
+    offsetof(MumbleProto__UserStats__RollingStats, time_window),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "from_client",
+    2,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_MESSAGE,
+    0,   /* quantifier_offset */
+    offsetof(MumbleProto__UserStats__RollingStats, from_client),
+    &mumble_proto__user_stats__stats__descriptor,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "from_server",
+    3,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_MESSAGE,
+    0,   /* quantifier_offset */
+    offsetof(MumbleProto__UserStats__RollingStats, from_server),
+    &mumble_proto__user_stats__stats__descriptor,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned mumble_proto__user_stats__rolling_stats__field_indices_by_name[] = {
+  1,   /* field[1] = from_client */
+  2,   /* field[2] = from_server */
+  0,   /* field[0] = time_window */
+};
+static const ProtobufCIntRange mumble_proto__user_stats__rolling_stats__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 3 }
+};
+const ProtobufCMessageDescriptor mumble_proto__user_stats__rolling_stats__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "MumbleProto.UserStats.RollingStats",
+  "RollingStats",
+  "MumbleProto__UserStats__RollingStats",
+  "MumbleProto",
+  sizeof(MumbleProto__UserStats__RollingStats),
+  3,
+  mumble_proto__user_stats__rolling_stats__field_descriptors,
+  mumble_proto__user_stats__rolling_stats__field_indices_by_name,
+  1,  mumble_proto__user_stats__rolling_stats__number_ranges,
+  (ProtobufCMessageInit) mumble_proto__user_stats__rolling_stats__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
 static const protobuf_c_boolean mumble_proto__user_stats__stats_only__default_value = 0;
 static const protobuf_c_boolean mumble_proto__user_stats__strong_certificate__default_value = 0;
 static const protobuf_c_boolean mumble_proto__user_stats__opus__default_value = 0;
-static const ProtobufCFieldDescriptor mumble_proto__user_stats__field_descriptors[19] =
+static const ProtobufCFieldDescriptor mumble_proto__user_stats__field_descriptors[20] =
 {
   {
     "session",
@@ -4126,6 +4388,18 @@ static const ProtobufCFieldDescriptor mumble_proto__user_stats__field_descriptor
     0,             /* flags */
     0,NULL,NULL    /* reserved1,reserved2, etc */
   },
+  {
+    "rolling_stats",
+    20,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_MESSAGE,
+    0,   /* quantifier_offset */
+    offsetof(MumbleProto__UserStats, rolling_stats),
+    &mumble_proto__user_stats__rolling_stats__descriptor,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
 };
 static const unsigned mumble_proto__user_stats__field_indices_by_name[] = {
   13,   /* field[13] = address */
@@ -4137,6 +4411,7 @@ static const unsigned mumble_proto__user_stats__field_indices_by_name[] = {
   16,   /* field[16] = idlesecs */
   15,   /* field[15] = onlinesecs */
   18,   /* field[18] = opus */
+  19,   /* field[19] = rolling_stats */
   0,   /* field[0] = session */
   1,   /* field[1] = stats_only */
   17,   /* field[17] = strong_certificate */
@@ -4151,7 +4426,7 @@ static const unsigned mumble_proto__user_stats__field_indices_by_name[] = {
 static const ProtobufCIntRange mumble_proto__user_stats__number_ranges[1 + 1] =
 {
   { 1, 0 },
-  { 0, 19 }
+  { 0, 20 }
 };
 const ProtobufCMessageDescriptor mumble_proto__user_stats__descriptor =
 {
@@ -4161,75 +4436,11 @@ const ProtobufCMessageDescriptor mumble_proto__user_stats__descriptor =
   "MumbleProto__UserStats",
   "MumbleProto",
   sizeof(MumbleProto__UserStats),
-  19,
+  20,
   mumble_proto__user_stats__field_descriptors,
   mumble_proto__user_stats__field_indices_by_name,
   1,  mumble_proto__user_stats__number_ranges,
   (ProtobufCMessageInit) mumble_proto__user_stats__init,
-  NULL,NULL,NULL    /* reserved[123] */
-};
-static const ProtobufCFieldDescriptor mumble_proto__suggest_config__field_descriptors[3] =
-{
-  {
-    "version",
-    1,
-    PROTOBUF_C_LABEL_OPTIONAL,
-    PROTOBUF_C_TYPE_UINT32,
-    offsetof(MumbleProto__SuggestConfig, has_version),
-    offsetof(MumbleProto__SuggestConfig, version),
-    NULL,
-    NULL,
-    0,             /* flags */
-    0,NULL,NULL    /* reserved1,reserved2, etc */
-  },
-  {
-    "positional",
-    2,
-    PROTOBUF_C_LABEL_OPTIONAL,
-    PROTOBUF_C_TYPE_BOOL,
-    offsetof(MumbleProto__SuggestConfig, has_positional),
-    offsetof(MumbleProto__SuggestConfig, positional),
-    NULL,
-    NULL,
-    0,             /* flags */
-    0,NULL,NULL    /* reserved1,reserved2, etc */
-  },
-  {
-    "push_to_talk",
-    3,
-    PROTOBUF_C_LABEL_OPTIONAL,
-    PROTOBUF_C_TYPE_BOOL,
-    offsetof(MumbleProto__SuggestConfig, has_push_to_talk),
-    offsetof(MumbleProto__SuggestConfig, push_to_talk),
-    NULL,
-    NULL,
-    0,             /* flags */
-    0,NULL,NULL    /* reserved1,reserved2, etc */
-  },
-};
-static const unsigned mumble_proto__suggest_config__field_indices_by_name[] = {
-  1,   /* field[1] = positional */
-  2,   /* field[2] = push_to_talk */
-  0,   /* field[0] = version */
-};
-static const ProtobufCIntRange mumble_proto__suggest_config__number_ranges[1 + 1] =
-{
-  { 1, 0 },
-  { 0, 3 }
-};
-const ProtobufCMessageDescriptor mumble_proto__suggest_config__descriptor =
-{
-  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
-  "MumbleProto.SuggestConfig",
-  "SuggestConfig",
-  "MumbleProto__SuggestConfig",
-  "MumbleProto",
-  sizeof(MumbleProto__SuggestConfig),
-  3,
-  mumble_proto__suggest_config__field_descriptors,
-  mumble_proto__suggest_config__field_indices_by_name,
-  1,  mumble_proto__suggest_config__number_ranges,
-  (ProtobufCMessageInit) mumble_proto__suggest_config__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
 static const ProtobufCFieldDescriptor mumble_proto__request_blob__field_descriptors[3] =
@@ -4294,5 +4505,275 @@ const ProtobufCMessageDescriptor mumble_proto__request_blob__descriptor =
   mumble_proto__request_blob__field_indices_by_name,
   1,  mumble_proto__request_blob__number_ranges,
   (ProtobufCMessageInit) mumble_proto__request_blob__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor mumble_proto__server_config__field_descriptors[7] =
+{
+  {
+    "max_bandwidth",
+    1,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__ServerConfig, has_max_bandwidth),
+    offsetof(MumbleProto__ServerConfig, max_bandwidth),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "welcome_text",
+    2,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_STRING,
+    0,   /* quantifier_offset */
+    offsetof(MumbleProto__ServerConfig, welcome_text),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "allow_html",
+    3,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_BOOL,
+    offsetof(MumbleProto__ServerConfig, has_allow_html),
+    offsetof(MumbleProto__ServerConfig, allow_html),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "message_length",
+    4,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__ServerConfig, has_message_length),
+    offsetof(MumbleProto__ServerConfig, message_length),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "image_message_length",
+    5,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__ServerConfig, has_image_message_length),
+    offsetof(MumbleProto__ServerConfig, image_message_length),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "max_users",
+    6,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__ServerConfig, has_max_users),
+    offsetof(MumbleProto__ServerConfig, max_users),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "recording_allowed",
+    7,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_BOOL,
+    offsetof(MumbleProto__ServerConfig, has_recording_allowed),
+    offsetof(MumbleProto__ServerConfig, recording_allowed),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned mumble_proto__server_config__field_indices_by_name[] = {
+  2,   /* field[2] = allow_html */
+  4,   /* field[4] = image_message_length */
+  0,   /* field[0] = max_bandwidth */
+  5,   /* field[5] = max_users */
+  3,   /* field[3] = message_length */
+  6,   /* field[6] = recording_allowed */
+  1,   /* field[1] = welcome_text */
+};
+static const ProtobufCIntRange mumble_proto__server_config__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 7 }
+};
+const ProtobufCMessageDescriptor mumble_proto__server_config__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "MumbleProto.ServerConfig",
+  "ServerConfig",
+  "MumbleProto__ServerConfig",
+  "MumbleProto",
+  sizeof(MumbleProto__ServerConfig),
+  7,
+  mumble_proto__server_config__field_descriptors,
+  mumble_proto__server_config__field_indices_by_name,
+  1,  mumble_proto__server_config__number_ranges,
+  (ProtobufCMessageInit) mumble_proto__server_config__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor mumble_proto__suggest_config__field_descriptors[4] =
+{
+  {
+    "version_v1",
+    1,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__SuggestConfig, has_version_v1),
+    offsetof(MumbleProto__SuggestConfig, version_v1),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "positional",
+    2,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_BOOL,
+    offsetof(MumbleProto__SuggestConfig, has_positional),
+    offsetof(MumbleProto__SuggestConfig, positional),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "push_to_talk",
+    3,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_BOOL,
+    offsetof(MumbleProto__SuggestConfig, has_push_to_talk),
+    offsetof(MumbleProto__SuggestConfig, push_to_talk),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "version_v2",
+    4,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT64,
+    offsetof(MumbleProto__SuggestConfig, has_version_v2),
+    offsetof(MumbleProto__SuggestConfig, version_v2),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned mumble_proto__suggest_config__field_indices_by_name[] = {
+  1,   /* field[1] = positional */
+  2,   /* field[2] = push_to_talk */
+  0,   /* field[0] = version_v1 */
+  3,   /* field[3] = version_v2 */
+};
+static const ProtobufCIntRange mumble_proto__suggest_config__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 4 }
+};
+const ProtobufCMessageDescriptor mumble_proto__suggest_config__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "MumbleProto.SuggestConfig",
+  "SuggestConfig",
+  "MumbleProto__SuggestConfig",
+  "MumbleProto",
+  sizeof(MumbleProto__SuggestConfig),
+  4,
+  mumble_proto__suggest_config__field_descriptors,
+  mumble_proto__suggest_config__field_indices_by_name,
+  1,  mumble_proto__suggest_config__number_ranges,
+  (ProtobufCMessageInit) mumble_proto__suggest_config__init,
+  NULL,NULL,NULL    /* reserved[123] */
+};
+static const ProtobufCFieldDescriptor mumble_proto__plugin_data_transmission__field_descriptors[4] =
+{
+  {
+    "senderSession",
+    1,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__PluginDataTransmission, has_sendersession),
+    offsetof(MumbleProto__PluginDataTransmission, sendersession),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "receiverSessions",
+    2,
+    PROTOBUF_C_LABEL_REPEATED,
+    PROTOBUF_C_TYPE_UINT32,
+    offsetof(MumbleProto__PluginDataTransmission, n_receiversessions),
+    offsetof(MumbleProto__PluginDataTransmission, receiversessions),
+    NULL,
+    NULL,
+    PROTOBUF_C_FIELD_FLAG_PACKED,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "data",
+    3,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_BYTES,
+    offsetof(MumbleProto__PluginDataTransmission, has_data),
+    offsetof(MumbleProto__PluginDataTransmission, data),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+  {
+    "dataID",
+    4,
+    PROTOBUF_C_LABEL_OPTIONAL,
+    PROTOBUF_C_TYPE_STRING,
+    0,   /* quantifier_offset */
+    offsetof(MumbleProto__PluginDataTransmission, dataid),
+    NULL,
+    NULL,
+    0,             /* flags */
+    0,NULL,NULL    /* reserved1,reserved2, etc */
+  },
+};
+static const unsigned mumble_proto__plugin_data_transmission__field_indices_by_name[] = {
+  2,   /* field[2] = data */
+  3,   /* field[3] = dataID */
+  1,   /* field[1] = receiverSessions */
+  0,   /* field[0] = senderSession */
+};
+static const ProtobufCIntRange mumble_proto__plugin_data_transmission__number_ranges[1 + 1] =
+{
+  { 1, 0 },
+  { 0, 4 }
+};
+const ProtobufCMessageDescriptor mumble_proto__plugin_data_transmission__descriptor =
+{
+  PROTOBUF_C__MESSAGE_DESCRIPTOR_MAGIC,
+  "MumbleProto.PluginDataTransmission",
+  "PluginDataTransmission",
+  "MumbleProto__PluginDataTransmission",
+  "MumbleProto",
+  sizeof(MumbleProto__PluginDataTransmission),
+  4,
+  mumble_proto__plugin_data_transmission__field_descriptors,
+  mumble_proto__plugin_data_transmission__field_indices_by_name,
+  1,  mumble_proto__plugin_data_transmission__number_ranges,
+  (ProtobufCMessageInit) mumble_proto__plugin_data_transmission__init,
   NULL,NULL,NULL    /* reserved[123] */
 };
