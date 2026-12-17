@@ -660,7 +660,7 @@ message_t *Msg_CreateVoiceMsg(uint8_t *data, int size)
 
 	msg = Msg_create_nopayload(UDPTunnel);
 	msg->unpacked = false;
-	msg->payload.UDPTunnel = Memory_safeMalloc(1, sizeof(struct _MumbleProto__UDPTunnel));
+	msg->payload.UDPTunnel = Memory_safeMalloc(1, sizeof(struct MumbleProto__UDPTunnel));
 	msg->payload.UDPTunnel->packet.data = Memory_safeMalloc(1, size);
 	memcpy(msg->payload.UDPTunnel->packet.data, data, size);
 	msg->payload.UDPTunnel->packet.len = size;

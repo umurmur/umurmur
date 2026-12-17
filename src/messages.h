@@ -103,33 +103,33 @@ typedef enum {
 
 
 typedef union payload {
-	struct  _MumbleProto__Version *version;
-	struct  _MumbleProto__UDPTunnel *UDPTunnel;
-	struct  _MumbleProto__Authenticate *authenticate;
-	struct  _MumbleProto__Ping *ping;
-	struct  _MumbleProto__Reject *reject;
-	struct  _MumbleProto__ServerSync *serverSync;
-	struct  _MumbleProto__ChannelRemove *channelRemove;
-	struct  _MumbleProto__ChannelState *channelState;
-	struct  _MumbleProto__UserRemove *userRemove;
-	struct  _MumbleProto__UserState *userState;
-	struct  _MumbleProto__BanList *banList;	
-	struct  _MumbleProto__TextMessage *textMessage;
-	struct  _MumbleProto__PermissionDenied *permissionDenied;
+	struct MumbleProto__Version *version;
+	struct MumbleProto__UDPTunnel *UDPTunnel;
+	struct MumbleProto__Authenticate *authenticate;
+	struct MumbleProto__Ping *ping;
+	struct MumbleProto__Reject *reject;
+	struct MumbleProto__ServerSync *serverSync;
+	struct MumbleProto__ChannelRemove *channelRemove;
+	struct MumbleProto__ChannelState *channelState;
+	struct MumbleProto__UserRemove *userRemove;
+	struct MumbleProto__UserState *userState;
+	struct MumbleProto__BanList *banList;
+	struct MumbleProto__TextMessage *textMessage;
+	struct MumbleProto__PermissionDenied *permissionDenied;
 	/* ChanACL not supported */
 	/* ACL not supported */
-	struct  _MumbleProto__QueryUsers *queryUsers;
-	struct  _MumbleProto__CryptSetup *cryptSetup;
+	struct MumbleProto__QueryUsers *queryUsers;
+	struct MumbleProto__CryptSetup *cryptSetup;
 	/* ContextActionAdd not supported */
 	/* ContextAction not supported */
-	struct  _MumbleProto__UserList__User *userList_user;
-	struct  _MumbleProto__UserList *userList;
-	struct  _MumbleProto__VoiceTarget__Target *voiceTarget_target;
-	struct  _MumbleProto__VoiceTarget *voiceTarget;
-	struct  _MumbleProto__PermissionQuery *permissionQuery;
-	struct  _MumbleProto__CodecVersion *codecVersion;
-	struct  _MumbleProto__UserStats *userStats;
-	struct  _MumbleProto__ServerConfig *serverConfig;
+	struct MumbleProto__UserList__User *userList_user;
+	struct MumbleProto__UserList *userList;
+	struct MumbleProto__VoiceTarget__Target *voiceTarget_target;
+	struct MumbleProto__VoiceTarget *voiceTarget;
+	struct MumbleProto__PermissionQuery *permissionQuery;
+	struct MumbleProto__CodecVersion *codecVersion;
+	struct MumbleProto__UserStats *userStats;
+	struct MumbleProto__ServerConfig *serverConfig;
 } payload_t;
 
 typedef struct message {
