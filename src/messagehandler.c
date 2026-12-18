@@ -93,6 +93,18 @@ static void addTokens(client_t *client, message_t *msg)
 		sendPermissionDenied(client, "Too many tokens");
 }
 
+static uint32_t getClientPermissions(client_t *client)
+{
+	uint32_t permissions = client->isAdmin ? PERM_ADMIN : PERM_DEFAULT;
+
+	if (!getBoolConf(ALLOW_TEXTMESSAGE))
+		permissions &= ~PERM_TEXTMESSAGE;
+	if (!getBoolConf(ENABLE_BAN))
+		permissions &= ~PERM_BAN;
+
+	return permissions;
+}
+
 void Mh_handle_message(client_t *client, message_t *msg)
 {
 	message_t *sendmsg = NULL;
@@ -335,6 +347,8 @@ void Mh_handle_message(client_t *client, message_t *msg)
 		sendmsg->payload.serverSync->welcome_text = strdup(getStrConf(WELCOMETEXT));
 		sendmsg->payload.serverSync->has_max_bandwidth = true;
 		sendmsg->payload.serverSync->max_bandwidth = getIntConf(MAX_BANDWIDTH);
+		sendmsg->payload.serverSync->has_permissions = true;
+		sendmsg->payload.serverSync->permissions = getClientPermissions(client);
 		Client_send_message(client, sendmsg);
 
 		/* Server config message */
@@ -663,15 +677,7 @@ void Mh_handle_message(client_t *client, message_t *msg)
 		Msg_inc_ref(msg); /* Re-use message */
 		msg->payload.permissionQuery->has_permissions = true;
 
-		if (client->isAdmin)
-			msg->payload.permissionQuery->permissions = PERM_ADMIN;
-		else
-			msg->payload.permissionQuery->permissions = PERM_DEFAULT;
-
-		if (!getBoolConf(ALLOW_TEXTMESSAGE))
-			msg->payload.permissionQuery->permissions &= ~PERM_TEXTMESSAGE;
-		if (!getBoolConf(ENABLE_BAN))
-			msg->payload.permissionQuery->permissions &= ~PERM_BAN;
+		msg->payload.permissionQuery->permissions = getClientPermissions(client);
 
 		Client_send_message(client, msg);
 		break;
