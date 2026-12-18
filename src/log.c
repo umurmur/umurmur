@@ -283,22 +283,26 @@ void Log_info_client(client_t *client, const char *logstring, ...)
 {
 	va_list argp;
 	char buf[STRSIZE + 1];
-	int offset = 0;
+	int offset = 0, len;
 
+	buf[0] = '\0';
 	if (termprint || logfile)
 		offset = snprintf(buf, sizeof(buf), "INFO: ");
 
 	va_start(argp, logstring);
-	offset += vsnprintf(&buf[offset], STRSIZE - offset, logstring, argp);
+	len = vsnprintf(&buf[offset], sizeof(buf) - offset, logstring, argp);
 	va_end(argp);
 
-	char *clientAddressString = Util_clientAddressToString(client);
-	offset += snprintf(&buf[offset], STRSIZE - offset, " - [%d] %s@%s:%d",
-		client->sessionId,
-		client->username == NULL ? "" : client->username,
-		clientAddressString,
-		Util_clientAddressToPortTCP(client));
-	free(clientAddressString);
+	if (len >= 0 && (size_t)len < sizeof(buf) - offset) {
+		char *clientAddressString = Util_clientAddressToString(client);
+		offset += len;
+		snprintf(&buf[offset], sizeof(buf) - offset, " - [%d] %s@%s:%d",
+			client->sessionId,
+			client->username == NULL ? "" : client->username,
+			clientAddressString,
+			Util_clientAddressToPortTCP(client));
+		free(clientAddressString);
+	}
 
 	if (termprint)
 		fprintf(stderr, "%s\n", buf);
