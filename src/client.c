@@ -216,8 +216,8 @@ int Client_add(int fd, struct sockaddr_storage *remote)
 
 	/* Send version message to client */
 	sendmsg = Msg_create(Version);
-	sendmsg->payload.version->has_version = true;
-	sendmsg->payload.version->version = PROTOCOL_VERSION;
+	sendmsg->payload.version->has_version_v1 = true;
+	sendmsg->payload.version->version_v1 = PROTOCOL_VERSION;
 	sendmsg->payload.version->release = strdup(UMURMUR_VERSION);
 	sendmsg->payload.version->os = strdup(system_string);
 	sendmsg->payload.version->os_version = strdup(version_string);

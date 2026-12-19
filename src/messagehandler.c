@@ -619,7 +619,7 @@ void Mh_handle_message(client_t *client, message_t *msg)
 	{
 		size_t i, j, count;
 		uint32_t targetId = msg->payload.voiceTarget->id;
-		struct _MumbleProto__VoiceTarget__Target *target;
+		struct MumbleProto__VoiceTarget__Target *target;
 
 		if (!targetId || targetId >= 0x1f)
 			break;
@@ -644,8 +644,8 @@ void Mh_handle_message(client_t *client, message_t *msg)
 	}
 	case Version:
 		Log_debug("Version message received");
-		if (msg->payload.version->has_version) {
-			client->version = msg->payload.version->version;
+		if (msg->payload.version->has_version_v1) {
+			client->version = msg->payload.version->version_v1;
 			Log_debug("Client version 0x%x", client->version);
 		}
 		if (msg->payload.version->release) {
@@ -839,8 +839,8 @@ void Mh_handle_message(client_t *client, message_t *msg)
 
 		if (details) {
 
-			sendmsg->payload.userStats->version->has_version = true;
-			sendmsg->payload.userStats->version->version = target->version;
+			sendmsg->payload.userStats->version->has_version_v1 = true;
+			sendmsg->payload.userStats->version->version_v1 = target->version;
 			if (target->release)
 				sendmsg->payload.userStats->version->release = strdup(target->release);
 			if (target->os)
