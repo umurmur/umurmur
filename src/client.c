@@ -754,10 +754,10 @@ static inline void Client_send_voice(client_t *src, client_t *dst, uint8_t *data
 int Client_voiceMsg(client_t *client, uint8_t *data, int len)
 {
 	uint8_t buffer[UDP_PACKET_SIZE];
-	pds_t *pdi = Pds_create(data + 1, len - 1);
-	pds_t *pds = Pds_create(buffer + 1, UDP_PACKET_SIZE - 1);
-	unsigned int type = data[0] & 0xe0;
-	unsigned int target = data[0] & 0x1f;
+	pds_t *pdi;
+	pds_t *pds;
+	unsigned int type;
+	unsigned int target;
 	unsigned int poslen, size;
 	int packetsize;
 	voicetarget_t *vt;
@@ -765,8 +765,13 @@ int Client_voiceMsg(client_t *client, uint8_t *data, int len)
 	channel_t *ch = client->channel;
 	struct dlist *itr;
 
-	if (!client->authenticated || client->mute || client->self_mute || ch->silent)
-		goto out;
+	if (len < 1 || !client->authenticated || client->mute || client->self_mute || ch->silent)
+		return 0;
+
+	pdi = Pds_create(data + 1, len - 1);
+	pds = Pds_create(buffer + 1, UDP_PACKET_SIZE - 1);
+	type = data[0] & 0xe0;
+	target = data[0] & 0x1f;
 
 	packetsize = 20 + 8 + 4 + len;
 	if (client->availableBandwidth - packetsize < 0)
