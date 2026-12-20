@@ -322,6 +322,7 @@ void Server_setupUDPSockets(struct sockaddr_storage* addresses[2], struct pollfd
 void Server_run(void)
 {
 	struct pollfd *pollfds;
+	int i;
 
 	checkIPversions();
 
@@ -346,6 +347,8 @@ void Server_run(void)
 
 	/* Disconnect clients and cleanup memory */
 	Client_disconnect_all();
+	for (i = 0; i < nofServerSocks; i++)
+		close(pollfds[i].fd);
 	free(pollfds);
 	free(addresses[0]);
 	free(addresses[1]);
