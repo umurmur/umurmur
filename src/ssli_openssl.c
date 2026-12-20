@@ -189,8 +189,10 @@ static void SSL_initializeCert(void)
 		
 		if (fp == NULL)
 		    Log_warn("Unable to open the private key file %s for reading.", key);
-		else
+		else {
 		    pkey = PEM_read_PrivateKey(fp, NULL, NULL, NULL);
+		    fclose(fp);
+		}
 		
 		if (pkey == NULL || !did_load_cert) {
 			/* Do not generate new certificate if either private key or
