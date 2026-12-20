@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Bound banfile mask shift ([#305](https://github.com/umurmur/umurmur/issues/305)) ([92d0c8d](https://github.com/umurmur/umurmur/commit/92d0c8dc599701c9bb2145407a2d67bb07b26c55))
 * Close leaked file descriptors ([#307](https://github.com/umurmur/umurmur/issues/307)) ([ab0c148](https://github.com/umurmur/umurmur/commit/ab0c14866640dcc1230cd1e8d9d4ab99b15bdb35))
-* erroneous getopt arguments ([#293](https://github.com/umurmur/umurmur/issues/293)) ([1c6001f](https://github.com/umurmur/umurmur/commit/1c6001fec77d4827ba888cee694e244f940144b5))
+* Erroneous getopt arguments ([#293](https://github.com/umurmur/umurmur/issues/293)) ([1c6001f](https://github.com/umurmur/umurmur/commit/1c6001fec77d4827ba888cee694e244f940144b5))
 * Memory leak when freeing temporary channels ([#306](https://github.com/umurmur/umurmur/issues/306)) ([8a74594](https://github.com/umurmur/umurmur/commit/8a745949f356f3022449552e9f8e4435b09b380b))
 * NUL-terminate UserState plugin_context ([#299](https://github.com/umurmur/umurmur/issues/299)) ([b6c6ad6](https://github.com/umurmur/umurmur/commit/b6c6ad6caa86a7f35844f599d0c0ae2649247eb2))
 * Prevent buffer overflow on long kick reasons ([#302](https://github.com/umurmur/umurmur/issues/302)) ([df93491](https://github.com/umurmur/umurmur/commit/df9349129eb27ec0ef78559414cceeff80f47b09))
