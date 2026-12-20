@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0](https://github.com/umurmur/umurmur/compare/v0.5.3...v0.6.0) (2026-12-20)
+
+
+### Added
+
+* Support admin token update without reconnecting ([#308](https://github.com/umurmur/umurmur/issues/308)) ([bfe498d](https://github.com/umurmur/umurmur/commit/bfe498d01afd03de196864fe1f66101cd01b3dd8))
+* Update Mumble.proto and regenerate protobuf-c bindings ([#298](https://github.com/umurmur/umurmur/issues/298)) ([7597de9](https://github.com/umurmur/umurmur/commit/7597de9ffae4e28b5e7e1b61c85bf2cb717e875a))
+
+
+### Fixed
+
+* Bound banfile mask shift ([#305](https://github.com/umurmur/umurmur/issues/305)) ([92d0c8d](https://github.com/umurmur/umurmur/commit/92d0c8dc599701c9bb2145407a2d67bb07b26c55))
+* Close leaked file descriptors ([#307](https://github.com/umurmur/umurmur/issues/307)) ([ab0c148](https://github.com/umurmur/umurmur/commit/ab0c14866640dcc1230cd1e8d9d4ab99b15bdb35))
+* erroneous getopt arguments ([#293](https://github.com/umurmur/umurmur/issues/293)) ([1c6001f](https://github.com/umurmur/umurmur/commit/1c6001fec77d4827ba888cee694e244f940144b5))
+* Memory leak when freeing temporary channels ([#306](https://github.com/umurmur/umurmur/issues/306)) ([8a74594](https://github.com/umurmur/umurmur/commit/8a745949f356f3022449552e9f8e4435b09b380b))
+* NUL-terminate UserState plugin_context ([#299](https://github.com/umurmur/umurmur/issues/299)) ([b6c6ad6](https://github.com/umurmur/umurmur/commit/b6c6ad6caa86a7f35844f599d0c0ae2649247eb2))
+* Prevent buffer overflow on long kick reasons ([#302](https://github.com/umurmur/umurmur/issues/302)) ([df93491](https://github.com/umurmur/umurmur/commit/df9349129eb27ec0ef78559414cceeff80f47b09))
+* Prevent segfault on NULL kick/ban reason ([#300](https://github.com/umurmur/umurmur/issues/300)) ([93a2442](https://github.com/umurmur/umurmur/commit/93a2442b490cfd005aa5fd8c908bedd6cb2cda4c))
+* Reject empty UDPTunnel frames ([#301](https://github.com/umurmur/umurmur/issues/301)) ([531b780](https://github.com/umurmur/umurmur/commit/531b78099201b4bda1cd789be5179b66b23b5923))
+* Send admin permissions in ServerSync ([#303](https://github.com/umurmur/umurmur/issues/303)) ([90b4cb6](https://github.com/umurmur/umurmur/commit/90b4cb69269ed09ff11d97841cca62bcee60184b))
+
 ## [0.5.3](https://github.com/umurmur/umurmur/compare/v0.5.2...v0.5.3) (2026-12-11)
 
 
