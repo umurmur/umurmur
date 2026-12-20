@@ -75,7 +75,7 @@ static void sendPermissionDenied(client_t *client, const char *reason)
 static void addTokens(client_t *client, message_t *msg)
 {
 	size_t i;
-	if (client->tokencount + msg->payload.authenticate->n_tokens < MAX_TOKENS) {
+	if (client->tokencount + msg->payload.authenticate->n_tokens <= MAX_TOKENS) {
 		/* Check lengths first */
 		for (i = 0; i < msg->payload.authenticate->n_tokens; i++) {
 			if (strlen(msg->payload.authenticate->tokens[i]) > MAX_TOKENSIZE - 1) {
@@ -139,6 +139,23 @@ void Mh_handle_message(client_t *client, message_t *msg)
 				Log_debug("Tokens in auth message from '%s'. n_tokens = %d", client->username,
 				          msg->payload.authenticate->n_tokens);
 				addTokens(client, msg);
+			}
+			if (IS_AUTH(client)) {
+				/* Re-evaluate admin status from the updated token list */
+				bool_t wasAdmin = client->isAdmin;
+				client->isAdmin = strlen(getStrConf(ADMIN_PASSPHRASE)) > 0 &&
+				    Client_token_match(client, getStrConf(ADMIN_PASSPHRASE));
+				if (client->isAdmin != wasAdmin) {
+					/* Tell the client to drop cached permissions and update Root */
+					sendmsg = Msg_create(PermissionQuery);
+					sendmsg->payload.permissionQuery->has_flush = true;
+					sendmsg->payload.permissionQuery->flush = true;
+					sendmsg->payload.permissionQuery->has_channel_id = true;
+					sendmsg->payload.permissionQuery->channel_id = 0;
+					sendmsg->payload.permissionQuery->has_permissions = true;
+					sendmsg->payload.permissionQuery->permissions = getClientPermissions(client);
+					Client_send_message(client, sendmsg);
+				}
 			}
 			break;
 		}

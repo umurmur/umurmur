@@ -329,7 +329,7 @@ int Client_read(client_t *client)
 		size_t to_read;
 
 		errno = 0;
-		if (!client->msgsize) {
+		if (client->rxcount < 6) {
 			// Read 6-byte Mumble header
 			to_read = 6 - client->rxcount;
 		} else {
@@ -342,7 +342,7 @@ int Client_read(client_t *client)
 		if (rc > 0) {
 			message_t *msg;
 			client->rxcount += rc;
-			if (!client->msgsize && client->rxcount >= 6) {
+			if (client->rxcount == 6) {
 				uint32_t msgLen;
 				memcpy(&msgLen, &client->rxbuf[2], sizeof(uint32_t));
 				client->msgsize = ntohl(msgLen);
@@ -354,7 +354,7 @@ int Client_read(client_t *client)
 					return -1;
 				}
 			}
-			else if (client->rxcount == client->msgsize + 6) { /* Got all of the message */
+			if (client->rxcount == client->msgsize + 6) { /* Got all of the message */
 				msg = Msg_networkToMessage(client->rxbuf, client->msgsize + 6);
 				/* pass messsage to handler */
 				if (msg)
