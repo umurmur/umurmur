@@ -54,7 +54,18 @@ int main(void) { return sched_get_priority_min(SCHED_RR); }
 " POSIX_PRIORITY_SCHEDULING)
 cmake_pop_check_state()
 
+if(POSIX_PRIORITY_SCHEDULING)
+  set(UMURMURD_MAN_RT_OPT_CHAR "r")
+  set(UMURMURD_MAN_RT_ENTRY ".It Fl r\nRun with realtime priority.")
+else()
+  set(UMURMURD_MAN_RT_OPT_CHAR "")
+  set(UMURMURD_MAN_RT_ENTRY ".")
+endif()
+
 add_subdirectory(src)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/man")
+  add_subdirectory(man)
+endif()
 
 enable_testing()
 add_test(NAME umurmurd-help COMMAND $<TARGET_FILE:umurmurd> -h)
